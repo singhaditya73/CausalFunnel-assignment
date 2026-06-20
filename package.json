@@ -1,0 +1,14 @@
+{
+  "name": "causalfunnel-analytics",
+  "version": "1.0.0",
+  "description": "User Analytics Application — CausalFunnel Assignment",
+  "scripts": {
+    "server": "cd server && npm run dev",
+    "dashboard": "cd dashboard && npm run dev",
+    "install:all": "cd server && npm install && cd ../dashboard && npm install",
+    "mongo": "docker-compose up -d",
+    "mongo:stop": "docker-compose down"
+  },
+  "keywords": ["analytics", "tracking", "heatmap"],
+  "license": "MIT"
+}

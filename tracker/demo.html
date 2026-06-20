@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CausalFunnel — Tracking Demo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg-canvas: #08090a;
+      --bg-surface: #111113;
+      --border-color: #27272a;
+      --border-hover: #3f3f46;
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --accent: #5e6ad2;
+      --accent-hover: #6c79e0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Tracking Badge ── */
+    #tracker-badge {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: rgba(94, 106, 210, 0.1);
+      border: 1px solid rgba(94, 106, 210, 0.2);
+      backdrop-filter: blur(12px);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1000;
+    }
+
+    #tracker-badge .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px rgba(94, 106, 210, 0.2);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(1.1);
+      }
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      padding: 80px 24px 60px;
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    header p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ── Sections ── */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 40px;
+      margin-bottom: 32px;
+      transition: border 0.2s;
+    }
+
+    section:hover {
+      border-color: var(--border-hover);
+    }
+
+    section h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    section p {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    /* ── Buttons ── */
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--text-primary);
+      color: var(--bg-canvas);
+    }
+
+    .btn-primary:hover {
+      background: #e4e4e7;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-hover);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: #ef4444;
+      border-color: rgba(239, 68, 68, 0.2);
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    /* ── Cards Grid ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .card .icon {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* ── Links ── */
+    a {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-decoration-color: var(--border-hover);
+      text-underline-offset: 4px;
+      transition: all 0.2s;
+    }
+
+    a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* ── Event Log ── */
+    #event-log {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      max-height: 200px;
+      overflow-y: auto;
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 16px;
+    }
+
+    #event-log .log-entry {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    #event-log .log-entry:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="tracker-badge">
+    <span class="dot"></span>
+    <span>Tracking Active</span>
+  </div>
+
+  <header>
+    <h1>Demo Store</h1>
+    <p>Click around this page to generate analytics events. Open the dashboard to see them in real-time.</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Section: Products -->
+    <section id="products">
+      <h2>🛍️ Featured Products</h2>
+      <p>Browse our curated collection of premium items. Every click is tracked!</p>
+      <div class="card-grid">
+        <div class="card" id="product-1">
+          <div class="icon">👟</div>
+          <h3>Running Shoes</h3>
+          <p>$129.99</p>
+        </div>
+        <div class="card" id="product-2">
+          <div class="icon">🎧</div>
+          <h3>Wireless Headphones</h3>
+          <p>$89.99</p>
+        </div>
+        <div class="card" id="product-3">
+          <div class="icon">⌚</div>
+          <h3>Smart Watch</h3>
+          <p>$249.99</p>
+        </div>
+        <div class="card" id="product-4">
+          <div class="icon">📱</div>
+          <h3>Phone Case</h3>
+          <p>$29.99</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: CTA -->
+    <section id="call-to-action">
+      <h2>🚀 Take Action</h2>
+      <p>These buttons generate click events with different positions. Try them all!</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-signup">Sign Up Free</button>
+        <button class="btn btn-secondary" id="btn-learn">Learn More</button>
+        <button class="btn btn-danger" id="btn-cancel">Cancel Plan</button>
+        <button class="btn btn-secondary" id="btn-contact">Contact Us</button>
+      </div>
+    </section>
+
+    <!-- Section: Navigation Links -->
+    <section id="navigation">
+      <h2>🔗 Navigation</h2>
+      <p>Internal links that generate page_view events (if they pointed to real pages).</p>
+      <p>
+        <a href="#products">Products</a> &nbsp;·&nbsp;
+        <a href="#call-to-action">Pricing</a> &nbsp;·&nbsp;
+        <a href="#navigation">About</a> &nbsp;·&nbsp;
+        <a href="#event-log-section">Blog</a>
+      </p>
+    </section>
+
+    <!-- Section: Live Event Log -->
+    <section id="event-log-section">
+      <h2>📊 Live Event Log</h2>
+      <p>Watch events being captured in real-time as you interact with this page.</p>
+      <div id="event-log">
+        <div class="log-entry">Waiting for events…</div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    CausalFunnel Analytics Demo &middot; Built for the Full Stack Engineer Assignment
+  </footer>
+
+  <!-- Tracking Script -->
+  <script src="tracker.js" data-api="http://localhost:3001/api/events"></script>
+
+  <!-- Live Log (hooks into tracker internals for demo purposes) -->
+  <script>
+    (function () {
+      const log = document.getElementById("event-log");
+      let first = true;
+
+      document.addEventListener("click", function (e) {
+        if (first) { log.innerHTML = ""; first = false; }
+        const entry = document.createElement("div");
+        entry.className = "log-entry";
+        entry.textContent =
+          new Date().toLocaleTimeString() +
+          "  CLICK  x=" + e.clientX + " y=" + e.clientY +
+          "  target=" + (e.target.id || e.target.tagName.toLowerCase());
+        log.prepend(entry);
+      }, true);
+
+      // Log page view
+      const pvEntry = document.createElement("div");
+      pvEntry.className = "log-entry";
+      pvEntry.textContent = new Date().toLocaleTimeString() + "  PAGE_VIEW  " + location.href;
+      log.innerHTML = "";
+      log.prepend(pvEntry);
+    })();
+  </script>
+</body>
+
+</html>
