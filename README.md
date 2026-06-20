@@ -8,6 +8,7 @@ A full-stack user analytics application that tracks user interactions (page view
 
 - **Live Dashboard**: [https://causalfunnel-assignment-1.onrender.com](https://causalfunnel-assignment-1.onrender.com)
 - **Live Backend API**: [https://causalfunnel-assignment-se46.onrender.com/health](https://causalfunnel-assignment-se46.onrender.com/health)
+- **Preview video**: [https://drive.google.com/file/d/162b1ga_YLDbskHAylDHYyQurycGJaUBj/view)
 
 ### How to Test as an Evaluator
 You can test the tracking capabilities completely live without running any local servers.
