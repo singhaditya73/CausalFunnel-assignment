@@ -42,12 +42,16 @@ Copy and paste the snippet below into the `<head>` or `<body>` of *any* HTML pag
 
 ---
 
-## Setup & Running the Application
+## Setup & Local Development
+
+While the application is fully deployed to Render, you can also run it locally.
 
 ### 1. Database (MongoDB)
-Ensure Docker is installed and running, then start MongoDB:
-```bash
-docker run -d --name causalfunnel-mongo -p 27017:27017 mongo:7
+The backend requires a MongoDB connection string. You can use a local Docker instance or a MongoDB Atlas cloud URI.
+Create a `.env` file in the `server` directory:
+```env
+MONGODB_URI=mongodb+srv://<username>:<password>@cluster0...
+PORT=3001
 ```
 
 ### 2. Backend Server
@@ -57,16 +61,20 @@ cd server
 npm install
 npm run dev
 ```
-The server will run on `http://localhost:3001` (configured via `.env`).
 
 ### 3. Analytics Dashboard
-Navigate to the `dashboard` directory, install dependencies, and start the development server:
+The frontend requires the API URL. Create a `.env.local` file in the `dashboard` directory:
+```env
+NEXT_PUBLIC_API_URL=http://localhost:3001/api
+```
+*(Note: In production, this is set to the Render backend URL).*
+
+Start the dashboard:
 ```bash
 cd dashboard
 npm install
 npm run dev
 ```
-The dashboard will run on `http://localhost:3000`.
 
 ### 4. Demo Tracking Page
 To launch the demo page:
@@ -74,7 +82,7 @@ To launch the demo page:
 cd tracker
 npx -y serve .
 ```
-Open the served port (e.g., `http://localhost:41095/demo.html`) in your browser to start tracking interactions.
+Open the served port in your browser to start tracking interactions.
 
 ---
 
