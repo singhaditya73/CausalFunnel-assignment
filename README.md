@@ -4,6 +4,26 @@ A full-stack user analytics application that tracks user interactions (page view
 
 ---
 
+## 🚀 Live Demo & Testing
+
+- **Live Dashboard**: [https://causalfunnel-assignment-1.onrender.com](https://causalfunnel-assignment-1.onrender.com)
+- **Live Backend API**: [https://causalfunnel-assignment-se46.onrender.com/health](https://causalfunnel-assignment-se46.onrender.com/health)
+
+### How to Test as an Evaluator
+You can test the tracking capabilities completely live without running any local servers.
+
+**Option 1: The Demo Page**
+Simply open the `tracker/demo.html` file in your browser. It has been pre-configured to pipe events directly to the live production database. Click around the page and watch the events appear instantly on the live Dashboard.
+
+**Option 2: Embed the Tracker Anywhere**
+Copy and paste the snippet below into the `<head>` or `<body>` of *any* HTML page. Any clicks or page views on that page will immediately be sent to the live backend and visualized on the Dashboard.
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/singhaditya73/CausalFunnel-assignment@main/tracker/tracker.js" data-api="https://causalfunnel-assignment-se46.onrender.com/api/events"></script>
+```
+
+---
+
 ## Tech Stack
 
 - **Client Tracking Script**: Vanilla JavaScript (auto-initializing IIFE)
